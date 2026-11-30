@@ -24,7 +24,7 @@ Future<void> fetchWeather() async {
 
   final response = await http.get(
     Uri.parse(
-      'https://api.openweathermap.org/data/2.5/weather?q=Meerut&appid=52c382aebb6c237fd2b6373e7502e06d&units=metric',
+      'https://api.openweathermap.org/data/2.5/weather?q=$city&appid=$apiKey&units=metric',
     ),
   );
 

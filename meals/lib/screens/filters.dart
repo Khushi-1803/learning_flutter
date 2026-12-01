@@ -1,43 +1,17 @@
 
 import 'package:flutter/material.dart';
+import 'package:meals/provider/filter_provider.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 // import 'package:meals/screens/tabs.dart';
 // import 'package:meals/widgets/main_drawer.dart';
 
-enum Filter{
-  glutenFree,
-  lactoseFree,
-  vegetarian,
-  vegan
-}
 
-class FiltersScreen extends StatefulWidget {
-  const FiltersScreen({super.key, required this.currentFilters});
 
-  final Map<Filter,bool> currentFilters;
-
+class FiltersScreen extends ConsumerWidget {
+  const FiltersScreen({super.key});
   @override
-  State<FiltersScreen> createState() => _FiltersScreenState();
-}
-
-class _FiltersScreenState extends State<FiltersScreen> {
-  var _glutenFreeFilterSet = false;
-  var _lactoseFreeFilterSet = false;
-  var _vegetarianFilterSet = false;
-  var _veganFilterSet = false;
-
-  @override
-  void initState() {
-    super.initState();
-    _glutenFreeFilterSet = widget.currentFilters[Filter.glutenFree]!;
-    _lactoseFreeFilterSet = widget.currentFilters[Filter.lactoseFree]!;
-    _vegetarianFilterSet = widget.currentFilters[Filter.vegetarian]!;
-    _veganFilterSet = widget.currentFilters[Filter.vegan]!;
-  }
-
-
-
-  @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final activeFilters = ref.watch(filterProvider);
     return Scaffold(
       appBar: AppBar(
         title: const Text('Your Filters'),
@@ -49,25 +23,14 @@ class _FiltersScreenState extends State<FiltersScreen> {
       //     }
         
       // },),
-      body: PopScope(
-        canPop: false,
-  onPopInvokedWithResult: (bool didPop, dynamic result) {
-    if(didPop) return;
-      Navigator.of(context).pop({
-        Filter.glutenFree: _glutenFreeFilterSet,
-        Filter.lactoseFree: _lactoseFreeFilterSet,
-        Filter.vegetarian: _vegetarianFilterSet,
-        Filter.vegan: _veganFilterSet,
-      });
-    },
-        child: Column(
+      
+        body:Column(
           children: [
             SwitchListTile(
-              value: _glutenFreeFilterSet,
+              value: activeFilters[Filter.glutenFree]!,
               onChanged: (newValue) {
-                setState(() {
-                  _glutenFreeFilterSet = newValue;
-                });
+                ref.read(filterProvider.notifier).setFilters(Filter.glutenFree, newValue
+                );
               },
               title:  Text(
                 'Gluten-free',
@@ -84,11 +47,10 @@ class _FiltersScreenState extends State<FiltersScreen> {
                 contentPadding:  const EdgeInsets.only(left: 34, right: 22),
             ),
              SwitchListTile(
-              value: _lactoseFreeFilterSet,
+               value: activeFilters[Filter.lactoseFree]!,
               onChanged: (newValue) {
-                setState(() {
-                  _lactoseFreeFilterSet = newValue;
-                });
+                ref.read(filterProvider.notifier).setFilters(Filter.lactoseFree, newValue
+                );
               },
               title:  Text(
                 'Lactose-free',
@@ -105,11 +67,10 @@ class _FiltersScreenState extends State<FiltersScreen> {
                 contentPadding:  const EdgeInsets.only(left: 34, right: 22),
             ),
              SwitchListTile(
-              value: _vegetarianFilterSet,
+               value: activeFilters[Filter.vegetarian]!,
               onChanged: (newValue) {
-                setState(() {
-                  _vegetarianFilterSet = newValue;
-                });
+                ref.read(filterProvider.notifier).setFilters(Filter.vegetarian, newValue
+                );
               },
               title:  Text(
                 'Vegetarian',
@@ -126,11 +87,10 @@ class _FiltersScreenState extends State<FiltersScreen> {
                 contentPadding:  const EdgeInsets.only(left: 34, right: 22),
             ),
              SwitchListTile(
-              value: _veganFilterSet,
+               value: activeFilters[Filter.vegan]!,
               onChanged: (newValue) {
-                setState(() {
-                  _veganFilterSet = newValue;
-                });
+                ref.read(filterProvider.notifier).setFilters(Filter.vegan, newValue
+                );
               },
               title:  Text(
                 'Vegan',
@@ -148,7 +108,6 @@ class _FiltersScreenState extends State<FiltersScreen> {
             ),
           ],
         ),
-      ),
     );
   }
 }

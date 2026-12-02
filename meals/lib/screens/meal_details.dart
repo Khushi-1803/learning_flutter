@@ -32,7 +32,19 @@ class MealDetailsScreen extends ConsumerWidget {
                   .showSnackBar(SnackBar(content: Text(
                       wasAdded ? 'Meal added as a favourite' : 'Meal removed from favourites')));
             },
-            icon:  Icon(isFavourite ? Icons.star : Icons.star_border),
+            icon:  AnimatedSwitcher(
+              duration: const Duration(milliseconds: 300),
+              transitionBuilder: (child, animation) {
+                return RotationTransition(
+                  turns: Tween<double>(begin: 0.5, end: 1).animate(animation),
+                  child: child,
+                );
+              },
+              child: Icon(
+                isFavourite ? Icons.star : Icons.star_border,
+                key: ValueKey(isFavourite),
+              ),
+            ),
           ),
         ],
       ),

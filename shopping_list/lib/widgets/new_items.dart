@@ -1,9 +1,11 @@
+import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:shopping_list/data/categories.dart';
 import 'package:shopping_list/models/category.dart';
 import 'package:shopping_list/models/grocery_item.dart';
 import 'package:shopping_list/services/shopping_service.dart';
+import 'package:http/http.dart' as http;
 
 class NewItems extends StatefulWidget {
   const NewItems({super.key});
@@ -28,6 +30,22 @@ class _NewItemsState extends State<NewItems> {
 
     _formKey.currentState!.save();
 
+    final url = Uri.https(
+      'shopping-list-1caeb-default-rtdb.firebaseio.com',
+      '/shopping-list.json',
+    );
+
+    await http.post(
+      url,
+      headers: {'Content-Type': 'application/json'},
+      body: json.encode({
+        'name': _enteredName,
+        'quantity': _enteredQuantity,
+        'category': _selectedCategory.title,
+      }),
+    );
+    if (!mounted) return;
+
     setState(() {
       _isSaving = true;
     });
@@ -51,9 +69,7 @@ class _NewItemsState extends State<NewItems> {
       if (!mounted) return;
 
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Failed to save item. Please try again.'),
-        ),
+        const SnackBar(content: Text('Failed to save item. Please try again.')),
       );
 
       setState(() {
@@ -65,9 +81,7 @@ class _NewItemsState extends State<NewItems> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Add New Items'),
-      ),
+      appBar: AppBar(title: const Text('Add New Items')),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Form(
@@ -76,9 +90,7 @@ class _NewItemsState extends State<NewItems> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               TextFormField(
-                decoration: const InputDecoration(
-                  labelText: 'Item Name',
-                ),
+                decoration: const InputDecoration(labelText: 'Item Name'),
                 validator: (value) {
                   if (value == null ||
                       value.trim().length <= 1 ||
@@ -95,9 +107,7 @@ class _NewItemsState extends State<NewItems> {
                 children: [
                   Expanded(
                     child: TextFormField(
-                      decoration: const InputDecoration(
-                        labelText: 'Quantity',
-                      ),
+                      decoration: const InputDecoration(labelText: 'Quantity'),
                       keyboardType: TextInputType.number,
                       initialValue: _enteredQuantity.toString(),
                       validator: (value) {
@@ -168,9 +178,7 @@ class _NewItemsState extends State<NewItems> {
                         ? const SizedBox(
                             width: 18,
                             height: 18,
-                            child: CircularProgressIndicator(
-                              strokeWidth: 2,
-                            ),
+                            child: CircularProgressIndicator(strokeWidth: 2),
                           )
                         : const Text('Add Item'),
                   ),

@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -13,27 +12,16 @@ final colorScheme = ColorScheme.fromSeed(
 final theme = ThemeData.dark().copyWith(
   colorScheme: colorScheme,
   scaffoldBackgroundColor: colorScheme.surface,
-  textTheme: GoogleFonts.ubuntuCondensedTextTheme(
-    ThemeData.dark().textTheme,
-  ).copyWith(
-    titleSmall: GoogleFonts.ubuntuCondensed(
-      fontWeight: FontWeight.bold,
-    ),
-    titleMedium: GoogleFonts.ubuntuCondensed(
-      fontWeight: FontWeight.bold,
-    ),
-    titleLarge: GoogleFonts.ubuntuCondensed(
-      fontWeight: FontWeight.bold,
-    ),
-  ),
+  textTheme: GoogleFonts.ubuntuCondensedTextTheme(ThemeData.dark().textTheme)
+      .copyWith(
+        titleSmall: GoogleFonts.ubuntuCondensed(fontWeight: FontWeight.bold),
+        titleMedium: GoogleFonts.ubuntuCondensed(fontWeight: FontWeight.bold),
+        titleLarge: GoogleFonts.ubuntuCondensed(fontWeight: FontWeight.bold),
+      ),
 );
 
 void main() {
-  runApp(
-    const ProviderScope(
-      child: MyApp(),
-    ),
-  );
+  runApp(const ProviderScope(child: MyApp()));
 }
 
 class MyApp extends StatelessWidget {

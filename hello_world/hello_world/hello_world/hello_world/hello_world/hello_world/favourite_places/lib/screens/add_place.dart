@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'package:favourite_places/providers/user_provider.dart';
 import 'package:favourite_places/widgets/image_input.dart';
 import 'package:flutter/material.dart';
@@ -13,13 +14,15 @@ class AddPlaceScreen extends ConsumerStatefulWidget {
 class _AddPlaceScreenState extends ConsumerState<AddPlaceScreen> {
   final _titleController = TextEditingController();
 
+  File?_selectImage;
+
   void _savePlace() {
     final enteredTitle = _titleController.text;
 
-    if (enteredTitle.isEmpty) {
+    if (enteredTitle.isEmpty || _selectImage == null) {
       return;
     }
-    ref.read(userPlacesProvider.notifier).addPlace(enteredTitle);
+    ref.read(userPlacesProvider.notifier).addPlace(enteredTitle,_selectImage!);
     Navigator.pop(context);
   }
 
@@ -49,7 +52,11 @@ class _AddPlaceScreenState extends ConsumerState<AddPlaceScreen> {
 
                 //IMAGE INPUT
                 const SizedBox(height: 10),
-                ImageInput(),
+                ImageInput(
+                  onPickImage: (image){
+                    _selectImage = image;
+                  },
+                ),
                 
                 const SizedBox(height: 16),
                 ElevatedButton.icon(

@@ -29,7 +29,10 @@ class PlacesScreen extends ConsumerWidget {
           ),
         ],
       ),
-      body: PlacesListScreen(places: userPlaces),
+      body: Padding(
+        padding: const EdgeInsets.all(8.0),
+        child: PlacesListScreen(places: userPlaces),
+      ),
     );
   }
 }

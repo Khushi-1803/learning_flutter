@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:favourite_places/models/places.dart';
 import 'package:favourite_places/providers/user_provider.dart';
 import 'package:favourite_places/widgets/image_input.dart';
 import 'package:favourite_places/widgets/location_input.dart';
@@ -15,15 +16,30 @@ class AddPlaceScreen extends ConsumerStatefulWidget {
 class _AddPlaceScreenState extends ConsumerState<AddPlaceScreen> {
   final _titleController = TextEditingController();
 
-  File?_selectImage;
+  File? _selectImage;
+  PlaceLocation? _selectedLocation;
 
   void _savePlace() {
-    final enteredTitle = _titleController.text;
+    final enteredTitle = _titleController.text.trim();
 
-    if (enteredTitle.isEmpty || _selectImage == null) {
+    if (enteredTitle.isEmpty ||
+        _selectImage == null ||
+        _selectedLocation == null) {
+      ScaffoldMessenger.of(context).clearSnackBars();
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            'Please enter a title, capture an image, and select a location.',
+          ),
+        ),
+      );
       return;
     }
-    ref.read(userPlacesProvider.notifier).addPlace(enteredTitle,_selectImage!);
+    ref.read(userPlacesProvider.notifier).addPlace(
+          enteredTitle,
+          _selectImage!,
+          _selectedLocation!,
+        );
     Navigator.pop(context);
   }
 
@@ -66,7 +82,11 @@ class _AddPlaceScreenState extends ConsumerState<AddPlaceScreen> {
                   label: const Text('Add Place'),
                 ),
                 const SizedBox(height: 16),
-                LocationInput(),
+                LocationInput(
+                  onSelectLocation: (location) {
+                    _selectedLocation = location;
+                  },
+                ),
               ],
             ),
           ),
